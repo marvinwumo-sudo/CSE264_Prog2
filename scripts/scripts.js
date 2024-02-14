@@ -100,4 +100,55 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         return true;
     }
+
+    // Function to sramble the puzzle by performing random valid moves
+    function scramblePuzzle() {
+        puzzle.style.backgroundColor = '';
+        var moves = 1000; 
+
+        for (var i = 0; i < moves; i++) {
+            
+            var neighbors = getBlankCellNeighbors();
+
+            
+            var randomNeighbor = neighbors[Math.floor(Math.random() * neighbors.length)];
+
+            
+            var temp = puzzle.rows[randomNeighbor[0]].cells[randomNeighbor[1]].textContent;
+            puzzle.rows[randomNeighbor[0]].cells[randomNeighbor[1]].textContent = '';
+            puzzle.rows[blankRow].cells[blankCol].textContent = temp;
+
+            
+            blankRow = randomNeighbor[0];
+            blankCol = randomNeighbor[1];
+        }
+    }
+
+    // Function to get the neighboring cells of the blank cell
+    function getBlankCellNeighbors() {
+        var neighbors = [];
+
+        if (blankRow > 0) {
+            neighbors.push([blankRow - 1, blankCol]); // Top neighbor
+        }
+        if (blankRow < 3) {
+            neighbors.push([blankRow + 1, blankCol]); // Bottom neighbor
+        }
+        if (blankCol > 0) {
+            neighbors.push([blankRow, blankCol - 1]); // Left neighbor
+        }
+        if (blankCol < 3) {
+            neighbors.push([blankRow, blankCol + 1]); // Right neighbor
+        }
+
+        return neighbors;
+    }
+
+    // Event handler for the Reset button
+    var resetButton1 = document.getElementById('scramble-btn');
+    resetButton1.addEventListener('click', function() {
+        
+        scramblePuzzle(); 
+    });
+
 });

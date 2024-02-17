@@ -65,6 +65,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
                     if (isPuzzleSolved()) {
                         puzzle.style.backgroundColor = 'lightgreen'; 
+                    }else{
+                        puzzle.style.backgroundColor = '';
+
                     }
                 }
             });
@@ -144,9 +147,9 @@ document.addEventListener('DOMContentLoaded', function() {
         return neighbors;
     }
 
-    // Event handler for the Reset button
-    var resetButton1 = document.getElementById('scramble-btn');
-    resetButton1.addEventListener('click', function() {
+    // Event handler for the Scramble button
+    var scrambleButton = document.getElementById('scramble-btn');
+    scrambleButton .addEventListener('click', function() {
         
         scramblePuzzle(); 
     });
